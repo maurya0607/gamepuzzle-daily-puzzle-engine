@@ -1,0 +1,26 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Leaderboard {
+  id        Int      @id @default(autoincrement())
+  username  String
+  email     String?   // ✅ ADD THIS
+  score     Int
+  createdAt DateTime @default(now())
+}
+
+
+model Users {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  email     String   @unique
+  password  String?
+  provider  String   @default("credentials")
+  createdAt DateTime @default(now())
+}
