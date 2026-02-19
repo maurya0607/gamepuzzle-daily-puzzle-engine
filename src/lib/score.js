@@ -1,5 +1,3 @@
- 
- 
 //  Score Calculation Logic (No Change)
 // Calculate Score Function
 export function calculateScore({
